@@ -1,0 +1,20 @@
+name: Bug 反馈
+description: 反馈 Reko 使用中遇到的异常、崩溃或显示问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Reko 版本与系统信息
+      description: 可在 Reko 设置 → 关于与更新中点击「复制版本与环境诊断信息」粘贴到此处
+      placeholder: "例如：Reko v0.1.0 (Build 1, arm64), macOS 15.x / 26.x"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      placeholder: 请描述操作步骤、预期行为以及实际现象
+    validations:
+      required: true

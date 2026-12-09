@@ -4,6 +4,8 @@
 
 100% 纯 Rust 编写的轻量级原生 macOS 剪贴板历史与瞬时召回工具（零 Electron / WebView / Swift 运行时，支持 macOS 26+ Liquid Glass 原生毛玻璃、离线 Vision 图片 OCR 搜字、双语切换与自动深浅色模式）。
 
+![Reko 深色液态玻璃双栏主浮窗](screenshots/01-vertical-split-dark.jpg)
+
 ## 核心特性
 
 - **零权限开箱即用**：基于 macOS Carbon `RegisterEventHotKey` 全局热键与 `NSPasteboard` 自适应低功耗轮询，核心历史采集、检索与 OCR 搜字无需任何隐私权限；可选开启辅助功能权限启用「选中后自动粘贴 `⌘V`」（ad-hoc 更新失效时优雅降级不卡死）。
@@ -12,6 +14,34 @@
 - **FTS5 全文 + 原生拼音检索**：基于系统 `libsqlite3`（WAL + FTS5 `trigram` + 短词回退）与 CoreFoundation 原生拼音/首字母索引，无需切输入法秒搜中文历史。
 - **效率进阶全套**：双布局浮窗（垂直双栏/紧凑单栏/底部横向大卡片）、自定义分组收藏夹（Pinboards）、条目备注、在线编辑、12 项文本快捷加工、连续粘贴队列（Paste Stack）、浮窗拖拽输出、密码管理器自动过滤与本地加密备份导入导出。
 - **双语 & 自动深浅色**：原生支持 简体中文 / English 实时切换，以及 跟随系统 / 浅色 / 深色 外观模式。
+
+## 界面预览
+
+### 离线 Vision 图片 OCR 搜字与一键提取
+
+复制截图后自动在后台低优先级离线识别中英文文字，输入图中关键词即可直接命中历史图片，右侧实时呈现大图与可框选的 OCR 文本，按 `⌘O` 或点击按钮即可一键提取。
+
+![Reko 离线 Vision 图片 OCR 搜字](screenshots/02-image-ocr-search.jpg)
+
+### Paste 风格底部横向卡片栏与连续粘贴队列
+
+一键切换底部横向大卡片布局，直观浏览图片缩略图、色块、代码片段与链接卡片；开启连续粘贴队列（Paste Stack）后可按顺序/倒序连续出队粘贴。
+
+![Reko 浅色底部横向卡片栏与粘贴队列](screenshots/03-bottom-horizontal-bar.jpg)
+
+### 浅色模式与实时内联编辑
+
+完整适配浅色/深色/跟随系统外观模式；按 `⌘E` 可在预览区直接编辑历史文本并一键「保存并粘贴」，支持钉住浮窗持续参考。
+
+![Reko 浅色模式与实时内联编辑](screenshots/04-inline-edit-light.jpg)
+
+### 原生 6 标签设置中心与自定义热键
+
+支持界面语言实时切换、深浅色外观、默认浮窗形态与弹出位置配置，以及零权限全局快捷键自定义录制器与可选自动粘贴增强开关。
+
+![Reko 原生设置面板常规与外观](screenshots/05-settings-general-dark.jpg)
+
+![Reko 快捷键录制器与自动粘贴设置](screenshots/06-settings-shortcuts-light.jpg)
 
 ## 常用快捷键
 
@@ -74,6 +104,20 @@ brew uninstall --cask reko
 - **Offline Vision Image OCR**: On-demand `dlopen` `Vision.framework` recognizes Chinese & English text inside copied screenshots offline—search screenshots by their text or extract OCR text with one click (`⌘O`).
 - **Rich Formats & Deduplication**: Text, RTF, Images (TIFF→PNG + 320px thumbnail + SHA-256 CAS), Files, Links, and Color swatches (`#Hex` / `rgb()` / `hsl()`).
 - **Power Features**: Vertical Split / Compact / Bottom Horizontal layouts, Pinboards, Item Notes, Inline Text Editing, 12 Quick Actions, Paste Stack (FIFO/LIFO), Drag-and-Drop Out, password manager privacy filtering, and encrypted local backup/restore.
+
+### Screenshots
+
+| Vertical Split (Dark) | Offline Vision OCR Search |
+| :---: | :---: |
+| ![Vertical Split Dark](screenshots/01-vertical-split-dark.jpg) | ![Offline Vision OCR Search](screenshots/02-image-ocr-search.jpg) |
+
+| Bottom Horizontal Bar & Paste Stack | Light Mode & Inline Editing |
+| :---: | :---: |
+| ![Bottom Horizontal Bar](screenshots/03-bottom-horizontal-bar.jpg) | ![Light Mode Inline Editing](screenshots/04-inline-edit-light.jpg) |
+
+| Native Settings (General) | Custom Hotkeys & Auto-Paste |
+| :---: | :---: |
+| ![Settings General](screenshots/05-settings-general-dark.jpg) | ![Settings Shortcuts](screenshots/06-settings-shortcuts-light.jpg) |
 
 ### Install via Homebrew (Homebrew 7+)
 

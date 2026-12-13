@@ -55,36 +55,23 @@
 | `⌘P` / `⌘E` / `⌘O` / `⌘S` | 置顶 / 在线编辑 / 提取图中 OCR 文字 / 图片另存为 |
 | `⌘,` | 打开设置与快捷键面板 |
 
-## 安装方式
+## 安装与升级
 
-### 方式一：Homebrew 7+（推荐）
+**macOS 13 及以上 · Apple Silicon 和 Intel**
+
+[下载 Reko 0.1.2 通用安装包](https://github.com/MistRipple/reko-releases/releases/download/v0.1.2/Reko-v0.1.2-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/reko-releases/releases/tag/v0.1.2) · [查看最新版](https://github.com/MistRipple/reko-releases/releases/latest)
+
+两种芯片共用一个 Universal 2 安装包，macOS 会自动选择原生版本。打开 DMG，将 `Reko.app` 拖入「应用程序」。从旧版 arm64 安装包首次升级时，请先退出应用，再使用新版 DMG 或 Homebrew。此版本使用 MistRipple 自签名，未经 Apple 公证。macOS 可能限制首次启动。
+
+**使用 Homebrew 安装**
 
 ```bash
 brew tap MistRipple/tap
 brew trust --cask mistripple/tap/reko
-brew install --cask MistRipple/tap/reko
-xattr -dr com.apple.quarantine /Applications/Reko.app
+brew install --cask mistripple/tap/reko
 ```
 
-> 说明：Reko 当前为免费本地签名（暂未接入 Apple 公证），首次安装或升级后需执行 `xattr -dr com.apple.quarantine /Applications/Reko.app` 清除隔离标记。
-
-### 方式二：手动下载 DMG
-
-前往 [Releases 页面](https://github.com/MistRipple/reko-releases/releases/latest) 下载最新的 `Reko-v*-arm64.dmg`，将 `Reko.app` 拖入「应用程序」文件夹后执行：
-
-```bash
-xattr -dr com.apple.quarantine /Applications/Reko.app
-```
-
-## 升级与卸载
-
-```bash
-# 升级
-brew upgrade --cask reko && xattr -dr com.apple.quarantine /Applications/Reko.app
-
-# 卸载（如需一并清理历史与设置，可加 --zap）
-brew uninstall --cask reko
-```
+升级用 `brew upgrade --cask mistripple/tap/reko`，卸载用 `brew uninstall --cask mistripple/tap/reko`。
 
 ## 问题反馈与建议
 
@@ -119,13 +106,16 @@ brew uninstall --cask reko
 | :---: | :---: |
 | ![Settings General](screenshots/05-settings-general-dark.jpg) | ![Settings Shortcuts](screenshots/06-settings-shortcuts-light.jpg) |
 
-### Install via Homebrew (Homebrew 7+)
+### Installation
+
+[Download Reko 0.1.2 for macOS](https://github.com/MistRipple/reko-releases/releases/download/v0.1.2/Reko-v0.1.2-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/reko-releases/releases/tag/v0.1.2) · [Latest release](https://github.com/MistRipple/reko-releases/releases/latest)
+
+The Universal 2 DMG runs natively on Apple Silicon and Intel Macs with macOS 13 or later. Open the disk image and drag `Reko.app` to Applications. To upgrade from the arm64-only version, quit the app and use the new DMG or Homebrew. This release is self-signed by MistRipple and has not been notarized by Apple. macOS may restrict first launch.
 
 ```bash
 brew tap MistRipple/tap
 brew trust --cask mistripple/tap/reko
-brew install --cask MistRipple/tap/reko
-xattr -dr com.apple.quarantine /Applications/Reko.app
+brew install --cask mistripple/tap/reko
 ```
 
-Or download the latest `.dmg` from [GitHub Releases](https://github.com/MistRipple/reko-releases/releases/latest).
+To upgrade, run `brew upgrade --cask mistripple/tap/reko`. To uninstall, run `brew uninstall --cask mistripple/tap/reko`.

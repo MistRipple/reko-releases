@@ -59,7 +59,7 @@
 
 **macOS 13 及以上 · Apple Silicon 和 Intel**
 
-[下载 Reko 0.1.4 通用安装包](https://github.com/MistRipple/reko-releases/releases/download/v0.1.4/Reko-v0.1.4-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/reko-releases/releases/tag/v0.1.3) · [查看最新版](https://github.com/MistRipple/reko-releases/releases/latest)
+[下载 Reko 0.1.5 通用安装包](https://github.com/MistRipple/reko-releases/releases/download/v0.1.5/Reko-v0.1.5-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/reko-releases/releases/tag/v0.1.5) · [查看最新版](https://github.com/MistRipple/reko-releases/releases/latest)
 
 两种芯片共用一个 Universal 2 安装包，macOS 会自动选择原生版本。打开 DMG，将 `Reko.app` 拖入「应用程序」。从旧版 arm64 安装包首次升级时，请先退出应用，再使用新版 DMG 或 Homebrew。此版本使用 MistRipple 自签名，未经 Apple 公证。macOS 可能限制首次启动。
 
@@ -108,7 +108,7 @@ brew install --cask mistripple/tap/reko
 
 ### Installation
 
-[Download Reko 0.1.4 for macOS](https://github.com/MistRipple/reko-releases/releases/download/v0.1.4/Reko-v0.1.4-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/reko-releases/releases/tag/v0.1.3) · [Latest release](https://github.com/MistRipple/reko-releases/releases/latest)
+[Download Reko 0.1.5 for macOS](https://github.com/MistRipple/reko-releases/releases/download/v0.1.5/Reko-v0.1.5-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/reko-releases/releases/tag/v0.1.5) · [Latest release](https://github.com/MistRipple/reko-releases/releases/latest)
 
 The Universal 2 DMG runs natively on Apple Silicon and Intel Macs with macOS 13 or later. Open the disk image and drag `Reko.app` to Applications. To upgrade from the arm64-only version, quit the app and use the new DMG or Homebrew. This release is self-signed by MistRipple and has not been notarized by Apple. macOS may restrict first launch.
 
